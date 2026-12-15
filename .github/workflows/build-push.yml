@@ -1,0 +1,26 @@
+name: Montar e publicar a imagem do site
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código do repositório
+        uses: actions/checkout@v4
+
+      - name: Entrar no registro da Azure (a "loja")
+        uses: docker/login-action@v3
+        with:
+          registry: adiltonacr1445.azurecr.io
+          username: ${{ secrets.ACR_USERNAME }}
+          password: ${{ secrets.ACR_PASSWORD }}
+
+      - name: Montar a imagem v2 e empurrar pra loja
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: adiltonacr1445.azurecr.io/upload-imagens:v2
